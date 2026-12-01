@@ -4,6 +4,8 @@
 <meta name="theme-color" content="#fbe9dc">
 <title>Speak English Today – Dr. Ray</title>
 <meta name="description" content="Speak English spontaneously and fluently. Call Dr. Ray: +66 83 917 1898">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; media-src 'self' https:; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Nunito:wght@600;700;800&family=Noto+Sans+Thai:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#17141f;--orange:#c2510c;--orange2:#d9631a;--soft:#6b6470;color-scheme:light}
@@ -82,6 +84,7 @@ header{max-width:1180px}#nav{gap:4px 18px;order:3;width:100%}#nav a{font-size:1.
 .mat a{color:var(--orange);font-weight:800}
 .rich{text-align:left;font-size:1.05rem;line-height:1.65;color:var(--ink)}.rich p{margin:.5em 0}.rich h4{font:800 1.05rem "Nunito","Noto Sans Thai",sans-serif;color:var(--orange);margin:1.1em 0 .3em}.rich ul{margin:.2em 0 .6em;padding-left:1.3em}.rich li{margin:.25em 0}.rich hr{border:0;border-top:2px dashed #eadfd6;margin:1.2em 0}.rich .th{font-family:"Noto Sans Thai","Nunito",sans-serif}
 textarea{font:inherit;width:100%;padding:.6em;margin:4px 0 12px;border:1px solid #cdbfb3;border-radius:10px;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 </style></head><body>
 
 <header>
@@ -115,6 +118,7 @@ textarea{font:inherit;width:100%;padding:.6em;margin:4px 0 12px;border:1px solid
     <label><span data-k="turnin_topic_label">Self-Opted or Assigned Topic + Vocabulary (20 words)</span><textarea id="t_topic" rows="2"></textarea></label>
     <label><span data-k="turnin_transcript_label">Transcript (20 words)</span><textarea id="t_transcript" rows="2"></textarea></label>
     <label><span data-k="turnin_diff_label">Diff Score (2 digits, for example 04)</span><input id="t_diff" inputmode="numeric" maxlength="2"></label>
+    <div class="hp" aria-hidden="true"><label for="t_hp">Website</label><input type="text" id="t_hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
     <p id="tmsg" class="err"></p><button id="tsend" onclick="submitTurnin()">SUBMIT</button>
   </div></section>
 
@@ -131,6 +135,7 @@ textarea{font:inherit;width:100%;padding:.6em;margin:4px 0 12px;border:1px solid
       <label>I.D. Number<input id="r_idnum" autocomplete="off"></label>
       <label class="chk"><input type="checkbox" id="r_idmail"><span>I will e-mail a copy to <b id="r_idmail_addr">speakenglishtoday8@gmail.com</b></span></label></div>
     <label class="chk"><input type="checkbox" id="r_consent"><span data-k="reg_consent">I am 20 or older, or my parent or guardian agrees. I understand my information is kept private and used only for this program.</span></label>
+    <div class="hp" aria-hidden="true"><label for="r_hp">Website</label><input type="text" id="r_hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
     <p id="rmsg" class="err"></p><button id="rsend" onclick="submitReg()">REGISTER</button>
   </div></section>
 
@@ -148,7 +153,7 @@ textarea{font:inherit;width:100%;padding:.6em;margin:4px 0 12px;border:1px solid
   <label><span id="f_zip"></span><input id="zip"></label>
   <label><span id="f_phone"></span><input id="phone" type="tel"></label>
   <label><span id="f_email"></span><input id="email" type="email"></label>
-  <div id="qs"></div><p id="msg" class="err"></p><button id="send" onclick="submitAll()"></button>
+  <div id="qs"></div><div class="hp" aria-hidden="true"><label for="f_hp">Website</label><input type="text" id="f_hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></div><p id="msg" class="err"></p><button id="send" onclick="submitAll()"></button>
 </section>
 
 <section id="thanks" class="hide"><h1>Thank you!</h1><p class="sub" id="thanks_text"></p></section>
@@ -167,7 +172,7 @@ textarea{font:inherit;width:100%;padding:.6em;margin:4px 0 12px;border:1px solid
     <div class="card"><b id="tr_lock_title" style="font-size:1.25rem">Need Verification Code to Continue</b><ul class="notes" id="tr_notes"></ul></div>
     <div class="two"><button class="btn main" id="tr_fee_btn" onclick="panel('fee')">Fee Structure</button><button class="btn alt" id="tr_vol_btn" onclick="panel('vol')">Volunteer Form</button></div>
     <div class="card panel hide" id="tr_fee"><div class="rich" id="tr_fee_text"></div></div>
-    <div class="card panel hide" id="tr_vol"><div class="rich" id="tr_vol_text"></div><a class="btn main hide" id="tr_vol_link" target="_blank" rel="noopener"></a></div>
+    <div class="card panel hide" id="tr_vol"><div class="rich" id="tr_vol_text"></div><a class="btn main hide" id="tr_vol_link" target="_blank" rel="noopener noreferrer"></a></div>
     <div class="card"><label for="tr_code" id="tr_code_label" style="font-weight:800">Enter your verification code</label>
       <div class="code" style="margin-top:8px"><input id="tr_code" autocomplete="off" autocapitalize="characters" onkeydown="if(event.key==='Enter')unlock()"><button id="tr_go" onclick="unlock()">CONTINUE</button></div>
       <p class="err" id="tr_msg"></p></div>
@@ -188,12 +193,15 @@ textarea{font:inherit;width:100%;padding:.6em;margin:4px 0 12px;border:1px solid
 const API = "https://script.google.com/macros/s/AKfycbzqNk4dLZuEqpfh4N8DmsSqRBO-9F3s9BO-f5YQB7FFAJMdBqVU78SR6fSUpcEZr7P2zw/exec";
 // ============================================================
 const S={
- en:{title:"English Language Learning Assessment",intro:"Read each of the following statements, and rate yourself on a 1–5 scale, where each rating corresponds to how well a statement describes you. Use each number only once for each question.",hi:"5 = most like you",lo:"1 = least like you",name:"Name",addr:"Home Address",zip:"Zip or Postal Code",phone:"Telephone Number or Mobile Number",email:"Contact Email",back:"← Back",submit:"Submit",load:"Loading…",needInfo:"Please fill in every field (use a valid email).",needRanks:"Each question needs the numbers 1 to 5, each used once. Check the red boxes.",sending:"Sending…",fail:"Something went wrong. Please try again.",loadFail:"Could not load the questions. Please try again later.",thanks:"Your answers have been received."},
- th:{title:"แบบประเมินการเรียนรู้ภาษาอังกฤษ",intro:"โปรดอ่านข้อความต่อไปนี้แต่ละข้อ แล้วให้คะแนนตนเองโดยใช้มาตรวัดระดับ 1–5 ซึ่งคะแนนแต่ละระดับจะสะท้อนว่าข้อความนั้นอธิบายตัวคุณได้ดีเพียงใด ใช้ตัวเลขแต่ละตัวเพียงครั้งเดียวในแต่ละข้อ",hi:"5 = เหมือนคุณมากที่สุด",lo:"1 = เหมือนคุณน้อยที่สุด",name:"ชื่อ",addr:"ที่อยู่",zip:"รหัสไปรษณีย์",phone:"หมายเลขโทรศัพท์หรือเบอร์มือถือ",email:"อีเมลสำหรับติดต่อ",back:"← ย้อนกลับ",submit:"ส่งคำตอบ",load:"กำลังโหลด…",needInfo:"กรุณากรอกข้อมูลให้ครบทุกช่อง (อีเมลต้องถูกต้อง)",needRanks:"แต่ละข้อต้องใช้ตัวเลข 1 ถึง 5 อย่างละหนึ่งครั้ง กรุณาตรวจสอบกล่องสีแดง",sending:"กำลังส่ง…",fail:"เกิดข้อผิดพลาด กรุณาลองอีกครั้ง",loadFail:"ไม่สามารถโหลดคำถามได้ กรุณาลองใหม่ภายหลัง",thanks:"ได้รับคำตอบของคุณแล้ว"}};
+ en:{title:"English Language Learning Assessment",intro:"Read each of the following statements, and rate yourself on a 1–5 scale, where each rating corresponds to how well a statement describes you. Use each number only once for each question.",hi:"5 = most like you",lo:"1 = least like you",name:"Name",addr:"Home Address",zip:"Zip or Postal Code",phone:"Telephone Number or Mobile Number",email:"Contact Email",back:"← Back",submit:"Submit",load:"Loading…",needInfo:"Please fill in every field (use a valid email).",needRanks:"Each question needs the numbers 1 to 5, each used once. Check the red boxes.",tooFast:"Please wait a moment before submitting.",sending:"Sending…",fail:"Something went wrong. Please try again.",loadFail:"Could not load the questions. Please try again later.",thanks:"Your answers have been received."},
+ th:{title:"แบบประเมินการเรียนรู้ภาษาอังกฤษ",intro:"โปรดอ่านข้อความต่อไปนี้แต่ละข้อ แล้วให้คะแนนตนเองโดยใช้มาตรวัดระดับ 1–5 ซึ่งคะแนนแต่ละระดับจะสะท้อนว่าข้อความนั้นอธิบายตัวคุณได้ดีเพียงใด ใช้ตัวเลขแต่ละตัวเพียงครั้งเดียวในแต่ละข้อ",hi:"5 = เหมือนคุณมากที่สุด",lo:"1 = เหมือนคุณน้อยที่สุด",name:"ชื่อ",addr:"ที่อยู่",zip:"รหัสไปรษณีย์",phone:"หมายเลขโทรศัพท์หรือเบอร์มือถือ",email:"อีเมลสำหรับติดต่อ",back:"← ย้อนกลับ",submit:"ส่งคำตอบ",load:"กำลังโหลด…",needInfo:"กรุณากรอกข้อมูลให้ครบทุกช่อง (อีเมลต้องถูกต้อง)",needRanks:"แต่ละข้อต้องใช้ตัวเลข 1 ถึง 5 อย่างละหนึ่งครั้ง กรุณาตรวจสอบกล่องสีแดง",tooFast:"กรุณารอสักครู่ก่อนส่งข้อมูล",sending:"กำลังส่ง…",fail:"เกิดข้อผิดพลาด กรุณาลองอีกครั้ง",loadFail:"ไม่สามารถโหลดคำถามได้ กรุณาลองใหม่ภายหลัง",thanks:"ได้รับคำตอบของคุณแล้ว"}};
 const ALL=["home","about","courses","course","assign","turnin","register","training","starboard","contact","choose","form","thanks"], HASH=["home","about","courses","assign","turnin","register","training","starboard","contact","choose"];
 let LANG="en", Q=[], C={};
+const MIN_SUBMIT_MS=3000, FTS={};
+try{localStorage.removeItem("se_training_code");localStorage.removeItem("se_student_code");}catch(e){}
 const $=id=>document.getElementById(id);
-function go(p){ALL.forEach(x=>$(x).classList.toggle("hide",x!==p));
+function go(p){if((p==="turnin"||p==="register"||p==="form")&&!FTS[p])FTS[p]=Date.now();
+ ALL.forEach(x=>$(x).classList.toggle("hide",x!==p));
  const n=p==="course"?"courses":p;
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.p===n));
  if(HASH.includes(p)){try{history.replaceState(null,"","#"+p);}catch(e){}} scrollTo(0,0);}
@@ -213,7 +221,7 @@ function rich(s){const L=String(s||"").replace(/\r/g,"").split("\n"),isB=l=>/^\s
   if(/^(_\s*){3,}$/.test(l)){h+="<hr>";continue;}
   h+=(l.length<=60&&isB((L[i+1]||"").trim()))?"<h4>"+esc(l)+"</h4>":"<p>"+esc(l)+"</p>";}
  if(ul)h+="</ul>";return h;}
-function safeUrl(u){u=String(u||"").trim();return /^(https?:\/\/|\/|media\/)/i.test(u)?u:"";}
+function safeUrl(u){if(typeof u!=="string")return "";u=u.trim();if(/[\x00-\x1f\x7f\\]/.test(u))return "";return /^(https?:\/\/[^\/\s]|\/(?!\/)|media\/)/i.test(u)?u:"";}
 const isAudio=u=>/\.(mp3|m4a|wav|ogg|aac|oga|opus)(\?|#|$)/i.test(u);
 
 // ---------- COURSES (content/courses.json) ----------
@@ -240,7 +248,7 @@ fetch("content/starboard.json").then(r=>r.json()).then(s=>{SB=s;STAR=(s.people||
  $("sb_none").textContent=STAR.length?"":(s.empty||"Recordings coming soon.");}).catch(()=>{});
 function starUrl(p,k){return safeUrl(p[k])||safeUrl(p[k+"_link"]);}
 function play(i,k){const p=STAR[i],u=starUrl(p,k);if(!u)return;
- if(!isAudio(u)){window.open(u,"_blank","noopener");return;}
+ if(!isAudio(u)){window.open(u,"_blank","noopener,noreferrer");return;}
  $("pl_name").textContent=p.name+" – "+(SB[k+"_label"]||(k==="before"?"Before":"After"));
  const a=$("pl_audio");a.src=u;$("player").classList.remove("hide");a.play().catch(()=>{});}
 function stopPlay(){const a=$("pl_audio");a.pause();$("player").classList.add("hide");}
@@ -256,12 +264,12 @@ fetch("content/training.json").then(r=>r.json()).then(t=>{TR=t;
  $("tr_vol_text").innerHTML=rich(t.vol_text||(t.vol_link?"":"Coming soon."));
  const vl=safeUrl(t.vol_link);$("tr_vol_link").classList.toggle("hide",!vl);if(vl){$("tr_vol_link").href=vl;$("tr_vol_link").textContent=t.vol_button||"Open the Volunteer Form";}
 }).catch(()=>{});
-try{const s=localStorage.getItem("se_training_code")||"";if(s)checkCode(s,true);}catch(e){}
+try{const s=sessionStorage.getItem("se_training_code")||"";if(s)checkCode(s,true);}catch(e){}
 async function checkCode(code,silent){
  try{const d=await postJSON({action:"training",code:String(code).trim()});
-  OKCODE=String(code).trim();ITEMS=Array.isArray(d.items)?d.items:[];try{localStorage.setItem("se_training_code",OKCODE);}catch(e){}
+  OKCODE=String(code).trim();ITEMS=Array.isArray(d.items)?d.items:[];try{sessionStorage.setItem("se_training_code",OKCODE);}catch(e){}
   showTraining();return true;}
- catch(e){if(silent){try{localStorage.removeItem("se_training_code");}catch(x){}}return false;}}
+ catch(e){if(silent){try{sessionStorage.removeItem("se_training_code");}catch(x){}}return false;}}
 function panel(w){["fee","vol"].forEach(x=>$("tr_"+x).classList.toggle("hide",x!==w||!$("tr_"+x).classList.contains("hide")));}
 async function unlock(){const c=$("tr_code").value.trim();
  if(!c){$("tr_msg").textContent=TR.wrong_code||"That code is not correct. Please check your e-mail.";return;}
@@ -269,13 +277,13 @@ async function unlock(){const c=$("tr_code").value.trim();
  const ok=await checkCode(c,false);$("tr_go").disabled=false;
  if(!ok){$("tr_msg").textContent=TR.wrong_code||"That code is not correct. Please check your e-mail.";return;}
  $("tr_code").value="";$("tr_msg").textContent="";scrollTo(0,0);}
-function relock(){OKCODE="";ITEMS=[];try{localStorage.removeItem("se_training_code");}catch(e){}showTraining();}
+function relock(){OKCODE="";ITEMS=[];try{sessionStorage.removeItem("se_training_code");}catch(e){}showTraining();}
 function showTraining(){const ok=!!OKCODE;$("tr_locked").classList.toggle("hide",ok);$("tr_open").classList.toggle("hide",!ok);
  if(!ok)return;$("tr_open_text").textContent=TR.open_text||"";
  const items=ITEMS.filter(x=>x&&x.title);
  $("tr_items").innerHTML=items.length?items.map(x=>{const u=safeUrl(x.link);
   return `<div class="mat"><b>${esc(x.title)}</b>${x.note?`<p class="txt">${esc(x.note)}</p>`:""}`+
-   (u?(isAudio(u)?`<audio controls preload="none" src="${esc(u)}"></audio>`:`<p style="margin:.5em 0 0"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(TR.open_label||"Open")} →</a></p>`):"")+`</div>`;}).join("")
+   (u?(isAudio(u)?`<audio controls preload="none" src="${esc(u)}"></audio>`:`<p style="margin:.5em 0 0"><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(TR.open_label||"Open")} →</a></p>`):"")+`</div>`;}).join("")
   :`<p class="txt">${esc(TR.empty||"Training materials will appear here soon.")}</p>`;}
 
 if(!route(location.hash.slice(1)))go("home");
@@ -287,25 +295,27 @@ fetch("content/site.json").then(r=>r.json()).then(c=>{C=c;
  if(c.reg_id_email)$("r_idmail_addr").textContent=c.reg_id_email;
  ["en","th"].forEach(l=>{if(c["intro_"+l])S[l].intro=c["intro_"+l];});}).catch(()=>{});
 
-function start(l){LANG=l; const t=S[l]; document.documentElement.lang=l;
+function start(l){LANG=l; const t=S[l]; document.documentElement.lang=l; if(!FTS.form)FTS.form=Date.now();
  $("f_title").textContent=t.title;$("f_intro").textContent=t.intro;$("f_hi").textContent=t.hi;$("f_lo").textContent=t.lo;
  ["name","addr","zip","phone","email"].forEach(k=>$("f_"+k).textContent=t[k]);$("send").textContent=t.submit;$("back").textContent=t.back;
  $("msg").textContent="";$("send").disabled=false;$("qs").textContent=t.load;go("form");
  fetch(API+"?lang="+l).then(r=>r.json()).then(d=>{Q=d.questions;render();}).catch(()=>{$("qs").textContent=t.loadFail;});}
 function render(){$("qs").innerHTML=Q.map((q,i)=>`<div class="q" id="q${i}"><h3>${esc(q.letter)}. ${esc(q.text)}</h3>`+
  q.options.map((o,j)=>`<div class="o"><select data-q="${i}" data-o="${j}" onchange="$('q${i}').classList.remove('bad')"><option value="">–</option>${[1,2,3,4,5].map(n=>`<option>${n}</option>`).join("")}</select><span>${esc(o)}</span></div>`).join("")+`</div>`).join("");}
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function ranks(i){return [...document.querySelectorAll(`select[data-q="${i}"]`)].map(s=>+s.value||0);}
 function valid(i){return ranks(i).slice().sort().join("")==="12345";}
-async function submitAll(){const t=S[LANG];
+async function submitAll(){const t=S[LANG],hp=$("f_hp").value;
+ if(hp){$("msg").textContent=t.fail;return;}
  const v=k=>$(k).value.trim(),name=v("name"),addr=v("addr"),zip=v("zip"),phone=v("phone"),email=v("email");
  let first=-1;Q.forEach((_,i)=>{const ok=valid(i);$("q"+i).classList.toggle("bad",!ok);if(!ok&&first<0)first=i;});
  if(!name||!addr||!zip||!phone||!/^\S+@\S+\.\S+$/.test(email)){$("msg").textContent=t.needInfo;return;}
  if(first>=0||!Q.length){$("msg").textContent=t.needRanks;if(first>=0)$("q"+first).scrollIntoView({behavior:"smooth"});return;}
+ const elapsedMs=FTS.form?Date.now()-FTS.form:0;if(elapsedMs<MIN_SUBMIT_MS){$("msg").textContent=t.tooFast;return;}
  $("send").disabled=true;$("msg").textContent=t.sending;
- try{const res=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({lang:LANG,name,address:addr,zip,phone,email,ranks:Q.map((_,i)=>ranks(i))})});
+ try{const res=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({lang:LANG,name,address:addr,zip,phone,email,ranks:Q.map((_,i)=>ranks(i)),hp,elapsedMs})});
   const d=await res.json();if(!d.ok)throw 0;
-  $("thanks_text").textContent=C["thanks_"+LANG]||t.thanks;go("thanks");
+  FTS.form=0;$("f_hp").value="";$("thanks_text").textContent=C["thanks_"+LANG]||t.thanks;go("thanks");
  }catch(e){$("msg").textContent=t.fail;$("send").disabled=false;}}
 async function postJSON(o){const res=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(o)});const d=await res.json();if(!d.ok)throw 0;return d;}
 function clearBox(ids){ids.forEach(i=>{const e=$(i);if(e.type==="checkbox")e.checked=false;else e.value="";});}
@@ -327,26 +337,32 @@ function readId(f){return new Promise((ok,bad)=>{if(!f){ok(null);return;}
  img.onload=()=>{const s=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
   c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);ok({name:f.name.replace(/\.[^.]+$/,"")+".jpg",type:"image/jpeg",data:c.toDataURL("image/jpeg",.85).split(",")[1]});};
  img.onerror=()=>{URL.revokeObjectURL(url);raw();};img.src=url;});}
-async function submitReg(){const v=k=>$(k).value.trim();
+async function submitReg(){const hp=$("r_hp").value;if(hp){$("rmsg").textContent="Something went wrong. Please try again.";return;}
+ const v=k=>$(k).value.trim();
  const o={action:"register",first:v("r_first"),last:v("r_last"),address:v("r_addr"),zip:v("r_zip"),phone:v("r_phone"),email:v("r_email"),idNumber:v("r_idnum"),idByEmail:$("r_idmail").checked,consent:$("r_consent").checked};
  const f=$("r_idfile").files[0];
  if(!o.first||!o.last||!o.address||!o.zip||!o.phone||!/^\S+@\S+\.\S+$/.test(o.email)){$("rmsg").textContent="Please fill in every box marked * and use a valid e-mail.";return;}
  if(!f&&!o.idNumber&&!o.idByEmail){$("rmsg").textContent="Please add your I.D.: upload it, type the number, or tick the e-mail box.";return;}
  if(!o.consent){$("rmsg").textContent="Please tick the consent box.";return;}
+ const elapsedMs=FTS.register?Date.now()-FTS.register:0;if(elapsedMs<MIN_SUBMIT_MS){$("rmsg").textContent="Please wait a moment before submitting.";return;}
+ o.hp=hp;o.elapsedMs=elapsedMs;
  $("rsend").disabled=true;$("rmsg").textContent="Sending…";
  try{o.idFile=await readId(f);}catch(e){$("rmsg").textContent=e==="type"?"The I.D. must be a photo or a PDF.":"The I.D. file is too big (5 MB maximum). Please use a smaller photo.";$("rsend").disabled=false;return;}
- try{await postJSON(o);clearBox(["r_first","r_last","r_addr","r_zip","r_phone","r_email","r_idfile","r_idnum","r_idmail","r_consent"]);$("rmsg").textContent="";$("rsend").disabled=false;
+ try{await postJSON(o);FTS.register=0;clearBox(["r_first","r_last","r_addr","r_zip","r_phone","r_email","r_idfile","r_idnum","r_idmail","r_consent","r_hp"]);$("rmsg").textContent="";$("rsend").disabled=false;
   $("thanks_text").textContent=C.thanks_register||"Your registration has been received.";go("thanks");}
  catch(e){$("rmsg").textContent="Something went wrong. Please try again.";$("rsend").disabled=false;}}
-async function submitTurnin(){const v=k=>$(k).value.trim();
+async function submitTurnin(){const hp=$("t_hp").value;if(hp){$("tmsg").textContent="Something went wrong. Please try again.";return;}
+ const v=k=>$(k).value.trim();
  const o={action:"turnin",code:v("t_code"),topic:v("t_topic"),transcript:v("t_transcript"),diff:v("t_diff")};
  if(!o.code||!o.topic||!o.transcript||!/^\d{2}$/.test(o.diff)){$("tmsg").textContent="Please fill in every box. Diff Score must be 2 digits, for example 04.";return;}
+ const elapsedMs=FTS.turnin?Date.now()-FTS.turnin:0;if(elapsedMs<MIN_SUBMIT_MS){$("tmsg").textContent="Please wait a moment before submitting.";return;}
+ o.hp=hp;o.elapsedMs=elapsedMs;
  $("tsend").disabled=true;$("tmsg").textContent="Sending…";
  try{const res=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(o)});const d=await res.json();
   if(!d.ok){$("tmsg").textContent=d.error==="code"?(C.turnin_bad_code||"That Student Code is not correct. Please check it, or ask Dr. Ray."):"Something went wrong. Please try again.";$("tsend").disabled=false;return;}
-  try{localStorage.setItem("se_student_code",o.code);}catch(e){}
-  clearBox(["t_topic","t_transcript","t_diff"]);$("tmsg").textContent="";$("tsend").disabled=false;
+  try{sessionStorage.setItem("se_student_code",o.code);}catch(e){}
+  FTS.turnin=0;clearBox(["t_topic","t_transcript","t_diff","t_hp"]);$("tmsg").textContent="";$("tsend").disabled=false;
   $("thanks_text").textContent=C.thanks_turnin||"Your assignment has been received.";go("thanks");}
  catch(e){$("tmsg").textContent="Something went wrong. Please try again.";$("tsend").disabled=false;}}
-try{const sc=localStorage.getItem("se_student_code");if(sc)$("t_code").value=sc;}catch(e){}
+try{const sc=sessionStorage.getItem("se_student_code");if(sc)$("t_code").value=sc;}catch(e){}
 </script></main></body></html>
