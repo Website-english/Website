@@ -8,6 +8,7 @@ content:
       - { name: brand, label: Site name (top-left), type: string }
       - { name: nav_home, label: Menu - Home, type: string }
       - { name: nav_about, label: Menu - About, type: string }
+      - { name: nav_assess, label: Menu - Assessment, type: string }
       - { name: nav_assign, label: Menu - Today's Assignment, type: string }
       - { name: nav_turnin, label: Menu - Assignment Turn-In, type: string }
       - { name: nav_register, label: Menu - Registration, type: string }
